@@ -87,29 +87,24 @@ html {
 #about .section-label,
 .section-label--periwinkle { color: var(--color-periwinkle); }
 
-/* ── Primary CTA: the single gold action style ──────────────────────────── */
+/* ── Primary CTA: the single brand action style (ice-cyan) ─────────────────
+   One colour for every main action site-wide ("Book a Free Demo", "Start a
+   Project", "Book a discovery call", the contact form's "Send Message"), so
+   visitors always recognise the button. Gold was retired on 2026-11-30; gold
+   remains only as a page accent colour, never as a button. */
 .btn-glow-primary {
-  background-color: var(--color-gold);
+  background-color: #7DDCFF;
   color: #010709;
-  box-shadow: 0 8px 28px -12px rgba(255, 216, 107, 0.55);
+  box-shadow: 0 8px 28px -12px rgba(125, 220, 255, 0.55);
   transition: background-color 200ms, box-shadow 200ms, transform 100ms;
 }
 .btn-glow-primary:hover {
-  background-color: #FFE38F;
-  box-shadow: 0 10px 34px -10px rgba(255, 216, 107, 0.7);
+  background-color: #BFEFFF;
+  box-shadow: 0 10px 34px -10px rgba(125, 220, 255, 0.7);
 }
 .btn-glow-primary:focus-visible {
   outline: 2px solid #FFF;
   outline-offset: 3px;
-}
-/* "Book a Free Demo" keeps the original ice-blue of the live pricing CTA. */
-.btn-glow-primary.btn-demo {
-  background-color: #7DDCFF;
-  box-shadow: 0 8px 28px -12px rgba(125, 220, 255, 0.55);
-}
-.btn-glow-primary.btn-demo:hover {
-  background-color: #BFEFFF;
-  box-shadow: 0 10px 34px -10px rgba(125, 220, 255, 0.7);
 }
 
 /* ── Opening CTA on service pages: independent of each page's reveal timeline ── */

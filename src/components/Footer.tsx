@@ -18,7 +18,7 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/hussein-shekhey-07b3a4317/'
 
 const FOOTER_PRIVACY = { label: 'Privacy', href: '/privacy' }
 const FOOTER_EMAIL = 'hello@weavyautomation.com'
-const FOOTER_PHONE = { label: '+44 208 1295033', href: 'tel:+442081295033' }
+const FOOTER_PHONE = { label: '+44 7864 299199', href: 'tel:+447864299199' }
 
 // The Facebook and LinkedIn viewBoxes are cropped so all three marks read at the
 // same optical size and sit centred in their rings.

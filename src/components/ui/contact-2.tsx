@@ -398,8 +398,7 @@ export const Contact2 = ({
                     {/* Submit */}
                     <button
                       type="submit"
-                      className="font-body group mt-1 w-full flex items-center justify-center gap-2.5 py-3.5 rounded-xl font-medium text-sm tracking-wide transition-all duration-300 text-[#010709] bg-[#F8FAFC] hover:bg-white"
-                      style={{ boxShadow: "0 8px 32px -8px rgba(248,250,252,0.18)" }}
+                      className="btn-glow-primary font-body group mt-1 w-full flex items-center justify-center gap-2.5 py-3.5 rounded-xl font-medium text-sm tracking-wide"
                     >
                       Send Message
                       <Send
