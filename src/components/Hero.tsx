@@ -5,12 +5,14 @@ import weavyLogo from '../assets/weavy-logo-288.webp'
 import { goToPath } from '../lib/navigation'
 import { isServicesPath, normalisePath } from '../lib/servicePages'
 
-// Self-hosted hero wave (replaces the Mux stream, which now returns 403). The
-// clip is a seamless 17 s cycle, so the loop has no visible restart.
-// Phones and tablets get the lighter 1280 file; larger screens the 1920 one.
-const HERO_VIDEO_SRC = '/brand_assets/hero-wave-hd-2560.mp4'
-const HERO_VIDEO_MOBILE_SRC = '/brand_assets/hero-wave-hd-1280.mp4'
-const HERO_POSTER = '/brand_assets/hero-wave-hd-poster.webp'
+// Self-hosted hero wave: the underwater "looking up" swell, animated from a 4K
+// source with light rays and surface shimmer. The clip is a seamless ~11 s
+// cycle, so the loop has no visible restart.
+// Phones and tablets get the lighter 1280 file; larger screens the 2560 one.
+// (The footer keeps its own hero-wave-hd files.)
+const HERO_VIDEO_SRC = '/brand_assets/hero-wave-vfx-2560.mp4'
+const HERO_VIDEO_MOBILE_SRC = '/brand_assets/hero-wave-vfx-1280.mp4'
+const HERO_POSTER = '/brand_assets/hero-wave-vfx-poster.webp'
 
 // Rotating second half of the hero subhead, after the static "— " dash.
 const ROTATING_SUBHEAD_PHRASES = [
