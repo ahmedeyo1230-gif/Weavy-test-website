@@ -6512,7 +6512,9 @@ function UGCHero() {
         .ugch-line { display: block; }
         .ugch-title br { display: none; }
         .ugch-title { font-size: clamp(1.75rem, 7.9vw, 3.6rem) !important; }
-        .ugch-shade { background: linear-gradient(180deg, hsl(0 0% 2% / 0.9) 0%, hsl(0 0% 2% / 0.78) 50%, hsl(0 0% 2% / 0.92) 100%) !important; }
+        /* Lighter shade + a brighter video on small screens so the creator grid reads clearly (was 0.9/0.78/0.92; text contrast still ~8:1 on average). */
+        .ugch-shade { background: linear-gradient(180deg, hsl(0 0% 2% / var(--ugs-a, 0.8)) 0%, hsl(0 0% 2% / var(--ugs-b, 0.7)) 50%, hsl(0 0% 2% / var(--ugs-c, 0.85)) 100%) !important; }
+        #ugc-hero video { filter: brightness(var(--ugv, 1.1)) saturate(1.05); }
         .ugch-cards { width: 100% !important; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
       }
       @media (min-width: 640px) and (max-width: 1023px) {
