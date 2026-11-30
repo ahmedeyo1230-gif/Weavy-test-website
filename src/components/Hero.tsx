@@ -9,7 +9,7 @@ import { isServicesPath, normalisePath } from '../lib/servicePages'
 // source with light rays and surface shimmer. The clip is a seamless ~11 s
 // cycle, so the loop has no visible restart.
 // Phones and tablets get the lighter 1280 file; larger screens the 2560 one.
-// (The footer keeps its own hero-wave-hd files.)
+// (Every footer uses the same files, so they are usually cached by then.)
 const HERO_VIDEO_SRC = '/brand_assets/hero-wave-vfx-2560.mp4'
 const HERO_VIDEO_MOBILE_SRC = '/brand_assets/hero-wave-vfx-1280.mp4'
 const HERO_POSTER = '/brand_assets/hero-wave-vfx-poster.webp'

@@ -1529,43 +1529,48 @@ a.footer-social-icon:active::before { transform: scale(0.96); }
   .footer-meta { align-items: center; }
 }
 
-@media (max-width: 480px) {
-  /* HLC sea-wave: crop anchor only, so the wave stays bottom-composed. */
-  .footer-hlc-video {
-    object-position: 50% 76%;
-  }
+/* ── Footer sea-wave (underwater swell with light rays, flipped) ───────────────────────
+   The video is anchored to the footer's bottom edge (see Footer.tsx), so the
+   wave's bright core rises from the bottom. --fw-width sets its size (wider
+   than the footer on small screens, so the core arc stays large), and the
+   wrapper's mask fades the upper crests out before they reach the CTA and
+   contact text: transparent above --fw-fade-start, full below --fw-fade-end. */
+.footer-hlc-video-wrap {
+  --fw-width: 250%;
+  --fw-bottom: -76px;
+  --fw-fade-start: 70%;
+  --fw-fade-end: 97%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--fw-fade-start), #000 var(--fw-fade-end));
+  mask-image: linear-gradient(to bottom, transparent var(--fw-fade-start), #000 var(--fw-fade-end));
+}
+@media (min-width: 768px) {
+  .footer-hlc-video-wrap { --fw-width: 150%; --fw-bottom: -98px; --fw-fade-start: 66%; --fw-fade-end: 95%; }
+}
+@media (min-width: 1024px) {
+  .footer-hlc-video-wrap { --fw-width: 112%; --fw-bottom: -116px; --fw-fade-start: 62%; --fw-fade-end: 91%; }
+}
+@media (min-width: 1280px) {
+  .footer-hlc-video-wrap { --fw-width: 100%; }
 }
 
 /* ── Bar-only footers (Privacy, 404) — sea-wave visibility ─────────────────
    Scoped to .footer--bar-only; the Services overview's bar-only footer has no
-   wave at all (showWave={false}). The same video asset, animation and
-   colours; only its vertical offset, opacity and brightness are tuned, plus a
-   shorter top blend so the short footer isn't almost entirely veiled.
-   Phones: the video exactly fills the footer height there and the wave's
-   bright core sits at the frame's bottom edge, so it is not raised — doing so
-   leaves an empty strip below the frame (or, faded, dims the core).
-   1024–1279px: the footer bar wraps at the low end (291px tall at 1024), so
-   the video has less room below it — 205px keeps it covering the footer. */
+   wave at all (showWave={false}). Same video, anchored the same way; the bar
+   is short, so the fade starts higher and opacity/brightness are tuned, plus a
+   shorter top blend so the short footer isn't almost entirely veiled. */
 .footer--bar-only {
-  --fw-opacity: 0.84;
-  --fw-brightness: 0.86; /* ~17% softer than the earlier 1.04 */
+  --fw-opacity: 0.7;
+  --fw-brightness: 0.82;
 }
+/* the bar is short, so it sits only ~20px lower than the full footers did */
+.footer--bar-only .footer-hlc-video-wrap { --fw-bottom: -56px; --fw-fade-start: 22%; --fw-fade-end: 92%; }
 @media (min-width: 768px) {
-  .footer--bar-only {
-    --fw-raise: 73px; /* tablet: proportionate to desktop; crest passes behind the copyright line */
-    --fw-blend-height: 140px;
-  }
+  .footer--bar-only { --fw-blend-height: 140px; }
+  .footer--bar-only .footer-hlc-video-wrap { --fw-bottom: -68px; }
 }
 @media (min-width: 1024px) {
-  .footer--bar-only {
-    --fw-raise: 205px;
-    --fw-blend-height: 120px;
-  }
-}
-@media (min-width: 1280px) {
-  .footer--bar-only {
-    --fw-raise: 252px;
-  }
+  .footer--bar-only { --fw-blend-height: 120px; }
+  .footer--bar-only .footer-hlc-video-wrap { --fw-bottom: -76px; }
 }
 
 /* ── Dedicated service pages' footers — same wave as the homepage ──────────

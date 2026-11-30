@@ -4,10 +4,10 @@ import gsap from 'gsap'
 import { goToPath } from '../lib/navigation'
 import { servicePageFromPath } from '../lib/servicePages'
 
-// Same self-hosted wave as the hero (replaces the Mux stream, which now returns
-// 403), so the browser usually has it cached by the time the footer is reached.
-const WAVE_SRC = '/brand_assets/hero-wave-hd-2560.mp4'
-const WAVE_MOBILE_SRC = '/brand_assets/hero-wave-hd-1280.mp4'
+// Same self-hosted wave as the hero (the 4K underwater swell with light rays),
+// so the browser usually has it cached by the time the footer is reached.
+const WAVE_SRC = '/brand_assets/hero-wave-vfx-2560.mp4'
+const WAVE_MOBILE_SRC = '/brand_assets/hero-wave-vfx-1280.mp4'
 const MARQUEE_WORD = 'BUILDING THE FUTURE'
 
 // Add the official Weavy profile URLs here. An icon stays inactive (shown, but
@@ -53,7 +53,7 @@ const SOCIALS = [
 ]
 
 /** `tuned` is set only by the bar-only footers (Privacy, 404): the wave's
- *  vertical offset, opacity and brightness then come from the --fw-* custom
+ *  opacity and brightness then come from the --fw-* custom
  *  properties on `.footer--bar-only` in index.css. Every other footer —
  *  including the five service pages, which match the homepage — keeps the
  *  original fixed values below. */
@@ -112,11 +112,13 @@ function FooterVideo({ tuned = false }: { tuned?: boolean }) {
         aria-hidden="true"
         className="footer-hlc-video"
         style={{
+          // Flipped, so the wave's bright core and light rays rise from the
+          // footer's bottom edge; size, offset and the upper fade come from
+          // the --fw-* properties in index.css.
           position: 'absolute',
-          top: tuned ? 'calc(50% - var(--fw-raise, 0px))' : '50%', left: '50%',
-          minWidth: '100%', minHeight: '100%',
-          objectFit: 'cover',
-          transform: 'translate(-50%, -50%) scaleY(-1)',
+          left: '50%', bottom: 'var(--fw-bottom, 0px)',
+          width: 'var(--fw-width, 100%)', height: 'auto', maxWidth: 'none',
+          transform: 'translateX(-50%) scaleY(-1)',
           opacity: tuned ? 'var(--fw-opacity, 0.75)' : 0.75,
           filter: tuned
             ? 'brightness(var(--fw-brightness, 0.95)) saturate(1) contrast(1)'
