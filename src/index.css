@@ -379,6 +379,37 @@ html {
   .hero-bg-video { --hv-raise: 25px; } /* desktop: 25px lower than before */
 }
 
+/* Phones and portrait tablets: show the whole wave like desktop.
+   Sizing the frame to the hero's height (cover) blew it up ~3x on phones and
+   showed only a zoomed middle slice. Instead the frame is sized by the screen
+   width (--hv-w) and anchored at the top, so the light and the full arc sit
+   behind the headline and the frame's own black lower half carries the copy.
+   top = half the frame height (w * 9/16 / 2), cancelling the -50% translate,
+   plus --hv-y, set in Hero.tsx so the arc follows the headline on tall screens.
+   Portrait covers iPad Pro (1024x1366); landscape desktop is untouched. */
+@media (max-width: 1023px), (max-aspect-ratio: 4/5) {
+  .hero-bg-video {
+    --hv-scale: 1;
+    --hv-raise: 0px;
+    --hv-w: 205vw;
+    --hv-top: 0px;
+    width: var(--hv-w);
+    max-width: none;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    top: calc(var(--hv-w) * 0.28125 + var(--hv-top) + var(--hv-y, 0px));
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 70%, transparent 100%);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-bg-video { --hv-w: 135vw; }
+}
+@media (min-width: 1024px) and (max-aspect-ratio: 4/5) {
+  .hero-bg-video { --hv-w: 118vw; }
+}
+
 /* ── Hero water shimmer & droplet effect ────────────────────────────────── */
 .hero-water-layer {
   position: absolute;
@@ -1663,6 +1694,42 @@ a.footer-social-icon:active::before { transform: scale(0.96); }
 .cf.is-paused *, .cf.is-paused *::before { animation-play-state: paused !important; }
 @keyframes cf-flow { to { stroke-dashoffset: -24; } }
 @keyframes cf-breathe { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.045); } }
+
+/* Phones/tablets (<1024px) — tidy vertical journey. The four channels sit in
+   one row of compact cards (icon above label); each drops into one shared
+   line that turns into step 01 (see busParts in ConnectedFlow.tsx), so no
+   line crosses or runs behind another card. The node column is exactly one
+   card wide, so step 01 sits straight under the first card and every circle
+   lines up with the page gutter. Desktop rules (>=1024px) are untouched. */
+@media (max-width: 1023px) {
+  .cf-grid { --cf-gap: 8px; --cf-col: calc((100% - 3 * var(--cf-gap)) / 4); row-gap: 28px; }
+  .cf-channels { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cf-gap); margin-bottom: 46px; }
+  .cf-pill { flex-direction: column; justify-content: center; height: auto; min-height: 74px; padding: 12px 4px 10px;
+    gap: 7px; border-radius: 16px; font-size: 12.5px; line-height: 1.2; letter-spacing: 0.01em; }
+  .cf-pill svg { width: 20px; height: 20px; }
+  .cf-step { grid-template-columns: var(--cf-col) minmax(0, 1fr); column-gap: 14px; }
+  .cf-node { width: 64px; height: 64px; justify-self: center; }
+  .cf-icon { width: 26px; height: 26px; }
+  .cf-head { margin-top: 4px; }
+  .cf-no { font-size: 24px; }
+  .cf-label { font-size: 14px; }
+  .cf-desc { font-size: 15px; line-height: 1.55; }
+}
+@media (max-width: 380px) {
+  .cf-pill { font-size: 11.5px; letter-spacing: 0; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cf-grid { --cf-gap: 12px; max-width: 600px; row-gap: 32px; }
+  .cf-pill { min-height: 86px; font-size: 14px; gap: 9px; border-radius: 18px; }
+  .cf-pill svg { width: 22px; height: 22px; }
+  .cf-step { column-gap: 20px; }
+  .cf-node { width: 76px; height: 76px; }
+  .cf-icon { width: 30px; height: 30px; }
+  .cf-head { margin-top: 8px; }
+  .cf-no { font-size: 26px; }
+  .cf-label { font-size: 15.5px; }
+  .cf-desc { font-size: 16px; }
+}
 
 @media (min-width: 1024px) {
   /* Sizes grow smoothly from 1024px to 1440px wide, then hold at full size,

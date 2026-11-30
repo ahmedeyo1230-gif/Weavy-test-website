@@ -69,8 +69,38 @@ function labelFromPath() {
 
 // ─── Video Background ─────────────────────────────────────────────────────────
 
+// Phones and portrait tablets size the wave by width (index.css). Its vertical
+// place follows the headline, so the light and the arc sit behind the words on
+// every screen height, like desktop: the frame's top lands 16% of its height
+// above the h1. Measured without transforms (the h1 animates in).
+const HV_SMALL = '(max-width: 1023px), (max-aspect-ratio: 4/5)'
+function offsetTopIn(el: HTMLElement, ancestor: HTMLElement) {
+  let y = 0
+  let n: HTMLElement | null = el
+  while (n && n !== ancestor) { y += n.offsetTop; n = n.offsetParent as HTMLElement | null }
+  return y
+}
+
 function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    const section = video?.closest('section')
+    const h1 = section?.querySelector('h1')
+    if (!video || !section || !h1) return
+    const mq = window.matchMedia(HV_SMALL)
+    const place = () => {
+      if (!mq.matches) { video.style.removeProperty('--hv-y'); return }
+      const y = Math.max(0, offsetTopIn(h1, section) - video.offsetHeight * 0.16)
+      video.style.setProperty('--hv-y', `${Math.round(y)}px`)
+    }
+    place()
+    const ro = new ResizeObserver(place)
+    ro.observe(section)
+    mq.addEventListener('change', place)
+    return () => { ro.disconnect(); mq.removeEventListener('change', place) }
+  }, [])
 
   useEffect(() => {
     const video = videoRef.current

@@ -6502,6 +6502,23 @@ function UGCHero() {
       /* Hero text: full width so it never fights justify-between */
       .ugch-text { width: 100%; max-width: 44rem; }
 
+      /* Phones/tablets (<1024px) — match the desktop hero. Each headline
+         statement gets its own line ("Real creators." / "Smarter production." /
+         "Content people trust."), the three glass cards (desktop-only before)
+         follow the platform pills, and the shade darkens top-to-bottom because
+         the copy spans the full width here. Desktop (>=1024px) is unchanged. */
+      @media (max-width: 1023px) {
+        .ugch-content { flex-direction: column; align-items: stretch; gap: 2.25rem; padding-bottom: 4.5rem !important; }
+        .ugch-line { display: block; }
+        .ugch-title br { display: none; }
+        .ugch-title { font-size: clamp(1.75rem, 7.9vw, 3.6rem) !important; }
+        .ugch-shade { background: linear-gradient(180deg, hsl(0 0% 2% / 0.9) 0%, hsl(0 0% 2% / 0.78) 50%, hsl(0 0% 2% / 0.92) 100%) !important; }
+        .ugch-cards { width: 100% !important; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+      }
+      @media (min-width: 640px) and (max-width: 1023px) {
+        .ugch-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+      }
+
       /* Step labels: wrap on narrow screens instead of horizontal overflow */
       .ugc-step-label { flex-wrap: wrap !important; row-gap: 4px !important; }
 
@@ -6555,7 +6572,7 @@ function UGCHero() {
       />
 
       {/* Layered overlays */}
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(108deg, hsl(0 0% 2% / 0.94) 0%, hsl(0 0% 2% / 0.62) 50%, hsl(0 0% 2% / 0.1) 100%)' }}/>
+      <div aria-hidden="true" className="ugch-shade" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(108deg, hsl(0 0% 2% / 0.94) 0%, hsl(0 0% 2% / 0.62) 50%, hsl(0 0% 2% / 0.1) 100%)' }}/>
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 52% 75% at 2% 55%, rgba(165,180,252,0.13) 0%, transparent 65%)' }}/>
       <svg aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.045, pointerEvents: 'none' }}>
         <filter id="ugc-g"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" stitchTiles="stitch" result="n"/><feColorMatrix type="saturate" values="0" in="n"/></filter>
@@ -6578,8 +6595,8 @@ function UGCHero() {
           </div>
 
           {/* Headline */}
-          <h2 className="ugch-r font-heading font-medium" style={{ color: '#fff', fontSize: 'clamp(2rem, 5.8vw, 5rem)', lineHeight: 1.05, letterSpacing: '-0.03em', marginBottom: '1.6rem' }}>
-            Real creators. Smarter production.<br/>
+          <h2 className="ugch-r ugch-title font-heading font-medium" style={{ color: '#fff', fontSize: 'clamp(2rem, 5.8vw, 5rem)', lineHeight: 1.05, letterSpacing: '-0.03em', marginBottom: '1.6rem' }}>
+            <span className="ugch-line">Real creators.</span>{' '}<span className="ugch-line">Smarter production.</span><br/>
             Content people{' '}
             <em style={{ fontFamily: 'var(--font-body)', fontStyle: 'italic', fontWeight: 500, color: '#A5B4FC' }}>trust.</em>
           </h2>
@@ -6603,8 +6620,9 @@ function UGCHero() {
           </div>
         </div>
 
-        {/* Right: glass metric cards (desktop only) */}
-        <div className="hidden lg:flex flex-col gap-4 flex-shrink-0" style={{ width: 220 }}>
+        {/* Right: glass metric cards (beside the copy on desktop; below it on
+            phones/tablets — see .ugch-cards above) */}
+        <div className="ugch-cards flex flex-col gap-4 flex-shrink-0" style={{ width: 220 }}>
           {[
             { title: 'Real Creators',          desc: 'Human-led content designed to feel natural, credible and connected to your audience.' },
             { title: 'AI-Assisted Production',  desc: 'Faster ideation, editing and creative variations without losing the human voice.' },

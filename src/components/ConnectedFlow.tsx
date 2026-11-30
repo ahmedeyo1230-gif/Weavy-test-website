@@ -85,14 +85,34 @@ function offsetIn(el: HTMLElement, ancestor: HTMLElement) {
   return { x, y }
 }
 
+// Phones/tablets: each channel card drops straight down into one shared bus
+// line, which turns (rounded) into the top of step 01 — no crossing lines.
+function busParts(g: Geo, i: number) {
+  const p = g.pills[i], n = g.nodes[0]
+  const ty = n.y - n.r
+  const busY = p.y + Math.min(22, (ty - p.y) / 2)
+  const dx = n.x - p.x
+  const r = Math.min(10, Math.abs(dx) / 2, (ty - busY) / 2)
+  return { p, n, ty, busY, dx, r, sx: Math.sign(dx) }
+}
+
 function connectorD(g: Geo, i: number) {
   const p = g.pills[i], n = g.nodes[0]
   if (g.vertical) {
-    const ty = n.y - n.r, dy = (ty - p.y) * 0.55
-    return `M ${p.x} ${p.y} C ${p.x} ${p.y + dy} ${n.x} ${ty - dy} ${n.x} ${ty}`
+    const { ty, busY, dx, r, sx } = busParts(g, i)
+    if (Math.abs(dx) < 1.5) return `M ${p.x} ${p.y} L ${n.x} ${ty}`
+    return `M ${p.x} ${p.y} L ${p.x} ${busY - r} Q ${p.x} ${busY} ${p.x + sx * r} ${busY} L ${n.x - sx * r} ${busY} Q ${n.x} ${busY} ${n.x} ${busY + r} L ${n.x} ${ty}`
   }
   const tx = n.x - n.r, dx = (tx - p.x) * 0.55
   return `M ${p.x} ${p.y} C ${p.x + dx} ${p.y} ${tx - dx} ${n.y} ${tx} ${n.y}`
+}
+
+// Length of a connector (bus path on phones/tablets, cubic on desktop).
+function connectorLen(g: Geo, i: number) {
+  if (!g.vertical) return cubicLen(connectorD(g, i))
+  const { p, n, ty, busY, dx, r } = busParts(g, i)
+  if (Math.abs(dx) < 1.5) return Math.hypot(n.x - p.x, ty - p.y)
+  return (busY - r - p.y) + (Math.abs(dx) - 2 * r) + (ty - busY - r) + Math.PI * r
 }
 
 // Length of a cubic bezier, by sampling.
@@ -180,7 +200,7 @@ export default function ConnectedFlow() {
       const conn = connectorD(g, ch)
       const pts = g.nodes.map(n => `L ${n.x.toFixed(1)} ${n.y.toFixed(1)}`).slice(1).join(' ')
       const path = `${conn} ${pts}`
-      const lens = [cubicLen(conn)]
+      const lens = [connectorLen(g, ch)]
       for (let i = 1; i < g.nodes.length; i++) lens.push(Math.hypot(g.nodes[i].x - g.nodes[i - 1].x, g.nodes[i].y - g.nodes[i - 1].y))
       const total = lens.reduce((a, b) => a + b, 0)
       const fr: number[] = []; let acc = 0
