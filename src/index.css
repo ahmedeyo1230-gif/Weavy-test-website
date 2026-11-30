@@ -2645,3 +2645,12 @@ a.footer-social-icon:active::before { transform: scale(0.96); }
 @media (max-width: 639px) {
   .ww-orb { max-width: 240px !important; }
 }
+
+/* iPhone Low Power Mode blocks autoplaying video and iOS then draws its own
+   grey play button over it. No video on this site uses visible controls, so
+   that overlay is hidden everywhere and the poster frame shows instead; a tap
+   starts playback (see src/lib/videoTapToPlay.ts). */
+video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+video::-webkit-media-controls-overlay-play-button { display: none !important; }
+video::-webkit-media-controls-panel { display: none !important; }
+video::-webkit-media-controls { display: none !important; }
