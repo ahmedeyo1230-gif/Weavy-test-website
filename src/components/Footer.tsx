@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { goToPath } from '../lib/navigation'
 import { servicePageFromPath } from '../lib/servicePages'
+import { prefersLiteVideo } from '../lib/liteVideo'
 
 // Same self-hosted wave as the hero (the 4K underwater swell with light rays),
 // so the browser usually has it cached by the time the footer is reached.
@@ -68,6 +69,8 @@ function FooterVideo({ tuned = false }: { tuned?: boolean }) {
 
     // Skip if user prefers reduced motion
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Data Saver / 2G visitors skip the footer video entirely.
+    if (prefersLiteVideo()) return
 
     let initialized = false
 

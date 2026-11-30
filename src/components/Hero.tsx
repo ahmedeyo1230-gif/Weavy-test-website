@@ -4,6 +4,7 @@ import { useLenis } from 'lenis/react'
 import weavyLogo from '../assets/weavy-logo-288.webp'
 import { goToPath } from '../lib/navigation'
 import { isServicesPath, normalisePath } from '../lib/servicePages'
+import { prefersLiteVideo } from '../lib/liteVideo'
 
 // Self-hosted hero wave: the underwater "looking up" swell, animated from a 4K
 // source with light rays and surface shimmer. The clip is a seamless ~11 s
@@ -108,6 +109,8 @@ function HeroVideo() {
 
     // Respect reduced-motion users: keep the static poster frame, skip loading + playback.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Data Saver / 2G visitors keep the still poster (see lib/liteVideo).
+    if (prefersLiteVideo()) return
 
     // Belt-and-braces: some mobile browsers (particularly iOS Safari) only honour
     // muted autoplay — and skip the native play-button overlay — when `muted` /
@@ -422,8 +425,10 @@ export default function Hero() {
     return () => clearInterval(id)
   }, [reduceMotion])
 
+  // Phones: the copy is painted from the first frame (0.01 opacity, not 0) so
+  // the browser counts it as shown at once; the rise-and-fade looks the same.
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: isMobile ? 1 : 0 },
     visible: {
       opacity: 1,
       transition: { staggerChildren: isMobile ? 0.08 : 0.15, delayChildren: isMobile ? 0.1 : 0.3 },
@@ -431,7 +436,7 @@ export default function Hero() {
   }
   const itemVariants = isMobile
     ? {
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 0.01, y: 16 },
         visible: {
           opacity: 1, y: 0,
           transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },

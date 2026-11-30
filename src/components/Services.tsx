@@ -6445,10 +6445,15 @@ function UGCHero() {
     const el = heroRef.current
     if (!el) return
     const items = el.querySelectorAll('.ugch-r')
-    gsap.set(items, { opacity: 0, y: 38 })
+    // Phones/tablets: the copy is painted from the first frame (0.01, not 0)
+    // and the rise is quicker, so the hero reads at once. Desktop unchanged.
+    const small = window.matchMedia('(max-width: 1023px)').matches
+    gsap.set(items, { opacity: small ? 0.01 : 0, y: small ? 24 : 38 })
     const obs = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
-      gsap.to(items, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: 0.13 })
+      gsap.to(items, small
+        ? { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out', stagger: 0.07 }
+        : { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: 0.13 })
       obs.disconnect()
     }, { threshold: 0.04 })
     obs.observe(el)
@@ -6567,7 +6572,7 @@ function UGCHero() {
       <LazyVideo
         eager
         src="/brand_assets/tiktok_grid-1920.mp4"
-        mobileSrc="/brand_assets/tiktok_grid-1280.mp4"
+        mobileSrc="/brand_assets/tiktok_grid-phone.mp4"
         poster="/brand_assets/tiktok_grid-poster.webp"
         aria-hidden="true"
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', pointerEvents: 'none' }}

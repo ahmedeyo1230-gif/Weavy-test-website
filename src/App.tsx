@@ -5,19 +5,21 @@ import { isServicesPath, servicePageFromPath, normalisePath, SERVICES_OVERVIEW_P
 import LoadingScreen from './components/LoadingScreen'
 import { shouldPlayIntro } from './lib/intro'
 import Hero, { Navbar } from './components/Hero'
-import { PremiumMarquee } from './components/ui/premium-marquee'
-import SystemsServicesScroll from './components/SystemsServicesScroll'
-import PlatformSection from './components/PlatformSection'
-import PricingSection from './components/PricingSection'
-import About from './components/About'
-import Stats from './components/Stats'
-import WhyWeavyWorks from './components/WhyWeavyWorks'
-import SystemsShowcase from './components/SystemsShowcase'
-import ConnectedSystems from './components/ConnectedSystems'
-import TestimonialsSection from './components/Testimonials'
-import Footer, { Marquee as BuildingTheFutureMarquee } from './components/Footer'
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton'
 import CursorGlow from './components/CursorGlow'
+
+// The homepage below the hero: its own bundle, so the hero paints first.
+// On the homepage (and /about, which lives in it) the download starts at once.
+const loadHomeSections = () => import('./components/HomeSections')
+const HomeSections = lazy(loadHomeSections)
+if (['/', '/about'].includes(normalisePath(window.location.pathname))) loadHomeSections()
+
+// Scroll to the About section once it exists (it arrives with HomeSections).
+function scrollToAbout(behavior: ScrollBehavior, tries = 0) {
+  const el = document.getElementById('about')
+  if (el) { el.scrollIntoView({ behavior, block: 'start' }); return }
+  if (tries < 120) requestAnimationFrame(() => scrollToAbout(behavior, tries + 1))
+}
 
 // Heavy pages — loaded only when navigated to
 const Services     = lazy(() => import('./components/Services'))
@@ -75,7 +77,7 @@ export default function App() {
       // Clicking the link for the page you're already on doesn't change the
       // route, so the effect below wouldn't run — handle the scroll here.
       if (path === lastPath) {
-        if (next === 'about') document.getElementById('about')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        if (next === 'about') scrollToAbout('smooth')
         else if (next === 'services' || next === 'home') window.scrollTo({ top: 0, behavior: 'smooth' })
       }
       lastPath = path
@@ -95,9 +97,7 @@ export default function App() {
     if (route === 'about') {
       // A direct visit to /about is instant; arriving from a link glides.
       const behavior: ScrollBehavior = isFirstScroll.current ? 'instant' : 'smooth'
-      requestAnimationFrame(() => {
-        document.getElementById('about')?.scrollIntoView({ behavior, block: 'start' })
-      })
+      requestAnimationFrame(() => scrollToAbout(behavior))
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
@@ -148,36 +148,8 @@ export default function App() {
           ) : (
             <>
               <Hero />
-              <PremiumMarquee />
-              <SystemsServicesScroll />
-              <PlatformSection />
-              <ConnectedSystems />
-              <About />
-              <Stats />
-              <SystemsShowcase />
-              <WhyWeavyWorks />
-              <PricingSection />
-              <TestimonialsSection />
-              <BuildingTheFutureMarquee />
-              <Footer
-                eyebrow="Get in touch"
-                heading={<>
-                  Ready to win more{' '}
-                  <em style={{
-                    fontFamily: 'var(--font-body)', fontStyle: 'italic', fontWeight: 400,
-                    background: 'linear-gradient(90deg, #F2F5F8 0%, #BCE9F3 45%, #79D4E8 100%)',
-                    WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                    color: 'transparent',
-                    textShadow: '0 0 24px rgba(121,212,232,0.16)',
-                  }}>
-                    customers
-                  </em>?
-                </>}
-                subtext="Tell us what's slowing your business down. We'll recommend the right mix of automation, website and creative work."
-                ctaLabel="Book a Free Demo"
-                ctaHref="/contact"
-                ctaVariant="primary"
-              />
+              {/* Holds the fold open while the rest of the homepage downloads */}
+              <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><HomeSections /></Suspense>
             </>
           )}
         </>

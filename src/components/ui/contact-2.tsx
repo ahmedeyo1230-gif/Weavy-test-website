@@ -171,6 +171,9 @@ function NetworkVisual() {
 
 // ── Main export ───────────────────────────────────────────────────────────────
 
+// Phones/tablets: above-the-fold copy is painted at once (desktop unchanged).
+const SMALL_SCREEN = typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
+
 export const Contact2 = ({
   title = "Get in touch",
   description = "Have a project in mind? We'd love to hear about it. Tell us what you're building and let's make it happen.",
@@ -212,9 +215,9 @@ export const Contact2 = ({
 
         <div className="relative z-10 w-full max-w-[1200px] mx-auto">
 
-          {/* ── Header ── */}
+          {/* ── Header ── (phones paint it from the first frame: 0.01, not 0) */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: SMALL_SCREEN ? 0.01 : 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: E }}
             className="text-center mb-16"

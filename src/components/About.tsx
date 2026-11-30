@@ -211,6 +211,8 @@ export default function About() { // no diagonal lines bg
             >
               <img
                 src="/brand_assets/dashboard1-transparent.webp"
+                srcSet="/brand_assets/dashboard1-transparent-800.webp 800w, /brand_assets/dashboard1-transparent.webp 1400w"
+                sizes="(max-width: 1023px) 100vw, 50vw"
                 alt="Illustrative automation dashboard with sample data"
                 loading="lazy"
                 decoding="async"

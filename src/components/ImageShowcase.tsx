@@ -991,7 +991,7 @@ function WorkGallery() {
 // ─── Main export ───────────────────────────────────────────────────────────────
 
 const WORK_HERO_SRC = '/brand_assets/section-work-2560.mp4'
-const WORK_HERO_MOBILE_SRC = '/brand_assets/section-work-1600.mp4'
+const WORK_HERO_MOBILE_SRC = '/brand_assets/section-work-phone.mp4'
 const WORK_HERO_POSTER = '/brand_assets/section-work-poster.webp'
 
 // Phone/tablet hero: the desktop video has its heading baked into the left
@@ -1055,7 +1055,7 @@ function WorkHero() {
 }
 
 const WORK_STORY_SRC = '/brand_assets/HERO_SECTION2-1920.mp4'
-const WORK_STORY_MOBILE_SRC = '/brand_assets/HERO_SECTION2-1280.mp4'
+const WORK_STORY_MOBILE_SRC = '/brand_assets/HERO_SECTION2-phone.mp4'
 const WORK_STORY_POSTER = '/brand_assets/HERO_SECTION2-poster.webp'
 // Desktop only: the same video with a stray picture-in-picture box (baked into
 // the bottom-left corner, under the copy) blended into black. Phones/tablets

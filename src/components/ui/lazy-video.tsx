@@ -1,4 +1,5 @@
-import { useEffect, useRef, type VideoHTMLAttributes } from 'react'
+import { useEffect, useRef, useState, type VideoHTMLAttributes } from 'react'
+import { prefersLiteVideo } from '../../lib/liteVideo'
 
 const PHONE_QUERY = '(max-width: 767px)'
 // How far ahead of the viewport a below-the-fold video starts loading.
@@ -22,10 +23,12 @@ interface LazyVideoProps extends Omit<VideoHTMLAttributes<HTMLVideoElement>, 'sr
  */
 export default function LazyVideo({ src, mobileSrc, eager = false, play = true, poster, ...rest }: LazyVideoProps) {
   const ref = useRef<HTMLVideoElement>(null)
+  const [lite] = useState(prefersLiteVideo)
 
   useEffect(() => {
     const video = ref.current
-    if (!video || !play) return
+    // Data Saver / 2G visitors keep the poster frame (see lib/liteVideo).
+    if (!video || !play || lite) return
 
     // iOS only honours muted autoplay when these are set before the source is.
     video.muted = true
@@ -65,7 +68,7 @@ export default function LazyVideo({ src, mobileSrc, eager = false, play = true, 
       inView.disconnect()
       video.removeEventListener('loadeddata', onReady)
     }
-  }, [src, mobileSrc, eager, play, poster])
+  }, [src, mobileSrc, eager, play, poster, lite])
 
   return (
     <video
@@ -77,7 +80,7 @@ export default function LazyVideo({ src, mobileSrc, eager = false, play = true, 
       // An eager video needs its poster at once. A paused one (play={false})
       // shows only its poster. Otherwise it arrives with the video, so
       // off-screen videos cost nothing until they are close.
-      poster={eager || !play ? poster : undefined}
+      poster={eager || !play || lite ? poster : undefined}
       {...rest}
     />
   )
