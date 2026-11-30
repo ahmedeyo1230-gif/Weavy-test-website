@@ -36,9 +36,8 @@ export default function Privacy() {
           <Block title="Services that power this website">
             <p>Like most websites, this site relies on outside services that receive basic technical data, such as your IP address and browser type, when they deliver content to you:</p>
             <ul className="list-disc pl-5 space-y-2">
-              <li>Vercel hosts the website and, where turned on, provides privacy-friendly visit statistics without cookies.</li>
+              <li>Vercel hosts the website, delivers its images and videos and, where turned on, provides privacy-friendly visit statistics without cookies.</li>
               <li>Google Fonts delivers the typefaces.</li>
-              <li>Mux and Cloudflare R2 deliver the videos.</li>
               <li>Unsplash delivers some blog images.</li>
               <li>WhatsApp, operated by Meta, handles your conversation if you choose to message us there.</li>
             </ul>

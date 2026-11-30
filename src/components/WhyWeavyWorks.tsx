@@ -38,7 +38,7 @@ const features = [
 function AutomationOrb() {
   return (
     <div
-      className="w-full mx-auto"
+      className="ww-orb w-full mx-auto"
       style={{ maxWidth: 340, aspectRatio: '1' }}
       aria-hidden="true"
     >

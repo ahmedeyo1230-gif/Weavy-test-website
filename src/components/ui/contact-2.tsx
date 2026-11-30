@@ -330,7 +330,7 @@ export const Contact2 = ({
                         <div key={id} className="flex flex-col gap-2">
                           <Label
                             htmlFor={id}
-                            className="font-label text-[0.7rem] tracking-[0.18em] uppercase font-medium" style={{ color: 'var(--text-muted)' }}
+                            className="font-label mobile-label-min text-[0.7rem] tracking-[0.18em] uppercase font-medium" style={{ color: 'var(--text-muted)' }}
                           >
                             {id === "firstname" ? "First Name" : "Last Name"}
                           </Label>
@@ -349,7 +349,7 @@ export const Contact2 = ({
 
                     {/* Email */}
                     <div className="flex flex-col gap-2">
-                      <Label htmlFor="email" className="font-label text-[0.7rem] tracking-[0.18em] uppercase font-medium" style={{ color: 'var(--text-muted)' }}>
+                      <Label htmlFor="email" className="font-label mobile-label-min text-[0.7rem] tracking-[0.18em] uppercase font-medium" style={{ color: 'var(--text-muted)' }}>
                         Email
                       </Label>
                       <input
@@ -365,7 +365,7 @@ export const Contact2 = ({
 
                     {/* Subject */}
                     <div className="flex flex-col gap-2">
-                      <Label htmlFor="subject" className="font-label text-[0.7rem] tracking-[0.18em] uppercase font-medium" style={{ color: 'var(--text-muted)' }}>
+                      <Label htmlFor="subject" className="font-label mobile-label-min text-[0.7rem] tracking-[0.18em] uppercase font-medium" style={{ color: 'var(--text-muted)' }}>
                         Subject
                       </Label>
                       <input
@@ -381,7 +381,7 @@ export const Contact2 = ({
 
                     {/* Message */}
                     <div className="flex flex-col gap-2">
-                      <Label htmlFor="message" className="font-label text-[0.7rem] tracking-[0.18em] uppercase font-medium" style={{ color: 'var(--text-muted)' }}>
+                      <Label htmlFor="message" className="font-label mobile-label-min text-[0.7rem] tracking-[0.18em] uppercase font-medium" style={{ color: 'var(--text-muted)' }}>
                         Message
                       </Label>
                       <textarea
