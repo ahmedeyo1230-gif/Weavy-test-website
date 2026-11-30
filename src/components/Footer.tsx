@@ -9,6 +9,13 @@ import { prefersLiteVideo } from '../lib/liteVideo'
 // so the browser usually has it cached by the time the footer is reached.
 const WAVE_SRC = '/brand_assets/hero-wave-vfx-2560.mp4'
 const WAVE_MOBILE_SRC = '/brand_assets/hero-wave-vfx-1280.mp4'
+// The wave's first frame (the hero's poster, usually cached by now). Shown
+// straight away so the footer is never empty while the video downloads, and
+// kept for visitors whose phone blocks autoplay (iPhone Low Power Mode),
+// Data Saver and reduced-motion visitors.
+const WAVE_POSTER = '/brand_assets/hero-wave-vfx-poster.webp'
+// Start loading about one and a half phone screens before the footer arrives.
+const WAVE_LOAD_AHEAD = '1200px 0px'
 const MARQUEE_WORD = 'BUILDING THE FUTURE'
 
 // Add the official Weavy profile URLs here. An icon stays inactive (shown, but
@@ -67,18 +74,19 @@ function FooterVideo({ tuned = false }: { tuned?: boolean }) {
     const container = containerRef.current
     if (!video || !container) return
 
-    // Skip if user prefers reduced motion
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    // Data Saver / 2G visitors skip the footer video entirely.
-    if (prefersLiteVideo()) return
+    // Reduced motion and Data Saver / 2G visitors get the still wave only.
+    const stillOnly = window.matchMedia('(prefers-reduced-motion: reduce)').matches || prefersLiteVideo()
 
     let initialized = false
 
     const init = () => {
       if (initialized) return
       initialized = true
+      video.poster = WAVE_POSTER
+      if (stillOnly) return
       const isSmallScreen = window.matchMedia('(max-width: 1023px)').matches
       video.muted = true // some mobile browsers only allow muted autoplay when set on the element
+      video.preload = 'auto'
       video.src = isSmallScreen ? WAVE_MOBILE_SRC : WAVE_SRC
       video.play().catch(() => {})
     }
@@ -91,7 +99,7 @@ function FooterVideo({ tuned = false }: { tuned?: boolean }) {
           observer.disconnect()
         }
       },
-      { rootMargin: '200px' }
+      { rootMargin: WAVE_LOAD_AHEAD }
     )
     observer.observe(container)
 
@@ -121,6 +129,8 @@ function FooterVideo({ tuned = false }: { tuned?: boolean }) {
           position: 'absolute',
           left: '50%', bottom: 'var(--fw-bottom, 0px)',
           width: 'var(--fw-width, 100%)', height: 'auto', maxWidth: 'none',
+          aspectRatio: '16 / 9', // the poster and video share one 16:9 box
+          objectFit: 'cover',
           transform: 'translateX(-50%) scaleY(-1)',
           opacity: tuned ? 'var(--fw-opacity, 0.75)' : 0.75,
           filter: tuned
