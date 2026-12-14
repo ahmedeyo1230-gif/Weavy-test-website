@@ -563,10 +563,11 @@ export default function Hero() {
             className="font-body max-w-xl mx-auto mb-8 max-[359px]:mb-6 sm:mb-12 leading-relaxed text-base max-[359px]:text-sm lg:text-lg font-medium m-tx-secondary"
             style={{ color: 'rgba(228, 238, 245, 0.88)', lineHeight: 1.75, textWrap: 'pretty' }}
           >
-            Weavy <span style={heroSubheadHighlight}>answers, qualifies and books</span> new
-            enquiries across voice, WhatsApp, Instagram and Facebook. We also deliver{' '}
-            <span style={heroSubheadHighlight}>paid social, digital marketing and creative work</span> that
-            brings customers in.
+            Weavy helps businesses{' '}
+            <span style={heroSubheadHighlight}>automate routine tasks, streamline everyday operations</span>{' '}
+            and drive growth. Combining smart automation,{' '}
+            <span style={heroSubheadHighlight}>premium creative solutions and results-driven digital marketing</span>,
+            we help you save time, stand out and win more customers.
           </motion.p>
 
           <motion.div
