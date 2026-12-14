@@ -3,10 +3,10 @@ import AboutDashboardFx from './AboutDashboardFx'
 
 const E: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
-const TAGS = ['Lead Capture', 'Faster Replies', 'Smarter Follow-Ups', 'Smoother Bookings', 'Standout Visuals', 'Paid Growth']
+const TAGS = ['Smart Automation', 'Streamlined Operations', 'Lead Capture', 'Less Manual Work', 'Standout Creative', 'Business Growth']
 
 const SERVICE_MODULES = [
-  { num: '01', label: 'Automation & CRM',     desc: 'Enquiries, follow-ups and bookings connected.',            highlight: 'follow-ups and bookings' },
+  { num: '01', label: 'Business & Workflow Automation', desc: 'Connected systems, automated tasks and smarter everyday operations.', highlight: 'automated tasks' },
   { num: '02', label: 'Bespoke Websites',     desc: 'Distinctive, high-performance websites built to convert.', highlight: 'high-performance'        },
   { num: '03', label: 'Voice & Chat',         desc: 'Always-on conversations that capture and qualify leads.',  highlight: 'capture and qualify'     },
   { num: '04', label: 'Content & Creative',   desc: 'UGC, design, animation and video that builds trust.',      highlight: 'builds trust'             },
@@ -132,14 +132,15 @@ export default function About() { // no diagonal lines bg
               style={{ fontSize: 'var(--dt-about-body, clamp(16px, 1vw, 17px))', color: 'var(--text-body)', lineHeight: 1.8 }}
             >
               <p>
-                Weavy is a London-based automation and creative agency. We connect the systems behind
-                your <span className="weavy-shimmer-text">enquiries, bookings and follow-ups</span> with
-                the creative work that attracts attention and builds trust.
+                Weavy is a London-based automation and creative agency built for ambitious businesses.
+                We simplify everyday operations,{' '}
+                <span className="weavy-shimmer-text">automate time-consuming tasks</span> and connect
+                business systems, while delivering standout creative solutions and results-driven
+                digital marketing.
               </p>
               <p>
-                You get less to manage and more time for your business, with{' '}
-                <span className="weavy-shimmer-text">one team</span> looking after the customer journey
-                from first impression to confirmed booking.
+                <span className="weavy-shimmer-text">One dedicated team</span> helping you save time,
+                reduce operational costs, strengthen your brand and turn more opportunities into customers.
               </p>
             </motion.div>
 
