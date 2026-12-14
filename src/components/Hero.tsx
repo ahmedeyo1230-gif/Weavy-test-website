@@ -565,9 +565,8 @@ export default function Hero() {
           >
             Weavy helps businesses{' '}
             <span style={heroSubheadHighlight}>automate routine tasks, streamline everyday operations</span>{' '}
-            and drive growth. Combining smart automation,{' '}
-            <span style={heroSubheadHighlight}>premium creative solutions and results-driven digital marketing</span>,
-            we help you save time, stand out and win more customers.
+            and drive growth through smart automation,{' '}
+            <span style={heroSubheadHighlight}>premium creative solutions and results-driven digital marketing</span>.
           </motion.p>
 
           <motion.div
