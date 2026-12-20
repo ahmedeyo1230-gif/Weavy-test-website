@@ -9,6 +9,8 @@ interface Contact2Props {
   title?: string
   description?: string
   phone?: string
+  /** Optional exact tel: link; defaults to the phone number with spaces removed. */
+  phoneHref?: string
   email?: string
   web?: { label: string; url: string }
 }
@@ -178,6 +180,7 @@ export const Contact2 = ({
   title = "Get in touch",
   description = "Have a project in mind? We'd love to hear about it. Tell us what you're building and let's make it happen.",
   phone = "+44 (0) 20 1234 5678",
+  phoneHref,
   email = "hello@weavyautomation.com",
   web = { label: "weavyautomation.com", url: "https://weavyautomation.com" },
 }: Contact2Props) => {
@@ -260,7 +263,7 @@ export const Contact2 = ({
               className="flex flex-col gap-5 min-w-0"
             >
               {[
-                { Icon: Phone, label: "Phone", value: phone, href: `tel:${phone.replace(/\s/g, '')}` },
+                { Icon: Phone, label: "Phone", value: phone, href: phoneHref ?? `tel:${phone.replace(/\s/g, '')}` },
                 { Icon: Mail, label: "Email", value: email, href: `mailto:${email}` },
                 { Icon: Globe, label: "Web", value: web.label, href: web.url },
               ].map(({ Icon, label, value, href }) => (
