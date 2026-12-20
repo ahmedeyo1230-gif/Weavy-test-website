@@ -34,15 +34,16 @@ const heroSubheadHighlight = {
   color: 'transparent',
 } as const
 
-// The headline's blue-to-purple gradient italic accent ("Automation." /
-// "Creative.") — unchanged from the original "automation" treatment.
+// The headline's italic accent ("Automation." / "Creative."): solid premium
+// ice blue, no gradient or glow. Instrument Serif ships in a single weight
+// (400), so a hairline stroke in the same colour adds a touch of weight
+// instead of the browser's smeared faux-bold; it scales with the font size.
+// The soft dark shadow keeps it legible over bright wave frames.
 const HERO_ACCENT = {
-  background: 'linear-gradient(90deg, #FFFFFF 0%, #7DDCFF 48%, #B7AEFF 100%)',
-  WebkitBackgroundClip: 'text',
-  WebkitTextFillColor: 'transparent',
-  backgroundClip: 'text',
-  color: 'transparent',
-  textShadow: '0 0 24px rgba(125, 220, 255, 0.16)',
+  color: '#B8EFFF',
+  WebkitTextFillColor: '#B8EFFF',
+  WebkitTextStroke: '0.016em #B8EFFF',
+  textShadow: '0 2px 10px rgba(0, 0, 0, 0.65)',
 } as const
 
 // Every top-level nav item is a real, always-clickable path — works the same
@@ -501,12 +502,12 @@ export default function Hero() {
               variants={itemVariants}
               className="font-heading text-[clamp(2rem,10.2vw,3rem)] sm:text-6xl md:text-7xl lg:text-8xl font-medium tracking-[-0.035em] leading-[1.1] mb-6 sm:mb-8 max-w-4xl relative z-10"
             >
-              {/* Two phrases, one per line: near-white word + the existing
-                  blue-to-purple gradient italic accent for each. */}
-              <span style={{ color: '#F4F8FA' }}>Smart</span>{' '}
+              {/* Two phrases, one per line: white word + the champagne
+                  gold italic accent for each. */}
+              <span style={{ color: '#FFFFFF' }}>Smart</span>{' '}
               <em className="font-accent italic" style={HERO_ACCENT}>Automation.</em>{' '}
               <br />
-              <span style={{ color: '#F4F8FA' }}>Standout</span>{' '}
+              <span style={{ color: '#FFFFFF' }}>Standout</span>{' '}
               <em className="font-accent italic" style={HERO_ACCENT}>Creative.</em>
             </motion.h1>
           </div>
